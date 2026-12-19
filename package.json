@@ -5,6 +5,7 @@
   "scripts": {
     "showcase": "node showcase.mjs",
     "showcase:check": "node showcase.mjs --check",
-    "showcase:headed": "node showcase.mjs --headed"
+    "showcase:headed": "node showcase.mjs --headed",
+    "record:replay": "node scripts/record-replay.mjs"
   }
 }

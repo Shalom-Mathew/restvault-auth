@@ -27,3 +27,8 @@ Needs `npm install` once in `backend/`, `frontend/` and `selenium-tests/`, and p
 
 ## Flags
 `--check` `--no-tests` `--no-e2e` `--headed` `--no-open` `--rebuild`
+
+## Static replay (GitHub Pages)
+`docs/` is a self-contained replay of one recorded run: sign-up, sign-in, dashboard, the security probes, both test suites and startup timings, all from real responses (tokens masked, throwaway accounts only). No server needed; publish `docs/` with GitHub Pages ("Deploy from a branch", folder `/docs`).
+
+To re-record: run `npm run showcase`, then in a second terminal `npm run record:replay` (writes `docs/recording.js`).
