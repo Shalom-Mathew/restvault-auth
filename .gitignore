@@ -1,5 +1,3 @@
-# Frontend is its own git repository (frontend/.git)
-/frontend/
 
 node_modules/
 .env
