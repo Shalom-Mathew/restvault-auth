@@ -91,7 +91,7 @@
     const f = R.flows;
     return `<section class="hero fade">
       <span class="pill ok">Auth service for RestVault, a cemetery-records platform</span>
-      <h1>Sign-in you can <span class="accent">inspect</span>.</h1>
+      <h1>Sign-in you can <span class="emph">inspect</span>.</h1>
       <p>A full-stack login system: Next.js front end, Express API, Prisma with SQLite. Every form shows the real request it sent, and a live panel proves each security property against the running server. This page replays one recorded run.</p>
       <div class="row" style="justify-content:center;margin-top:28px">
         <a class="btn primary" href="#/signup">Create an account ${ic("arrow")}</a>

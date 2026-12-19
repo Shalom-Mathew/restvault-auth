@@ -27,7 +27,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={light ? "Switch to dark theme" : "Switch to light theme"}
       title={light ? "Dark theme" : "Light theme"}
-      className="grid place-items-center w-8 h-8 rounded-md border border-slate-700 text-slate-300 hover:text-slate-50 hover:border-slate-500"
+      className="grid place-items-center w-10 h-10 rounded-md border border-slate-700 text-slate-300 hover:text-slate-50 hover:border-slate-500"
     >
       {light ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
     </button>
@@ -38,6 +38,9 @@ export function ThemeToggle() {
 export function TopBar({ right }: { right?: React.ReactNode }) {
   return (
     <header className="w-full border-b border-slate-800/80 bg-slate-950/60 backdrop-blur">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <div className="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
           <span className="grid place-items-center w-7 h-7 rounded-md bg-emerald-500/15 text-emerald-400">
@@ -47,7 +50,7 @@ export function TopBar({ right }: { right?: React.ReactNode }) {
             RestVault <span className="text-slate-400 font-normal">Auth</span>
           </span>
         </Link>
-        <nav className="flex items-center gap-5 text-sm text-slate-300">
+        <nav aria-label="Main" className="flex items-center gap-5 text-sm text-slate-300">
           <Link href="/status" className="hover:text-slate-50">
             Security &amp; status
           </Link>
@@ -84,7 +87,7 @@ export function RequestInspector({ call, hint }: { call: ApiCall | null; hint: s
               {call.status || "ERR"}
             </span>
           </div>
-          <pre className="font-mono text-[11px] leading-relaxed text-slate-300 whitespace-pre-wrap break-all max-h-40 overflow-auto">
+          <pre className="font-mono text-xs leading-relaxed text-slate-300 whitespace-pre-wrap break-all max-h-40 overflow-auto">
             {JSON.stringify(redact(call.body), null, 2)}
           </pre>
         </div>

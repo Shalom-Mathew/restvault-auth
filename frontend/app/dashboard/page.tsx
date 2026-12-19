@@ -60,7 +60,7 @@ export default function Dashboard() {
     <div className="min-h-screen flex flex-col bg-grid">
       <TopBar />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-5 py-10">
+      <main id="main" className="flex-1 w-full max-w-6xl mx-auto px-5 py-10">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8 animate-fade-up">
           <div>
             <h1 className="text-3xl font-semibold">Welcome, {user.name}</h1>
@@ -134,7 +134,7 @@ export default function Dashboard() {
                   <div className="flex items-center justify-between">
                     <Icon className="w-6 h-6 text-emerald-400" />
                     <span
-                      className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                      className={`text-xs uppercase tracking-wider px-2 py-0.5 rounded-full border ${
                         live
                           ? "border-emerald-500/40 text-emerald-300 bg-emerald-500/10"
                           : "border-slate-700 text-slate-400"

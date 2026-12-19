@@ -276,7 +276,7 @@ export default function StatusPage() {
   return (
     <div className="min-h-screen flex flex-col bg-grid">
       <TopBar />
-      <main className="flex-1 w-full max-w-6xl mx-auto px-5 py-10 space-y-10">
+      <main id="main" className="flex-1 w-full max-w-6xl mx-auto px-5 py-10 space-y-10">
         <div className="flex flex-wrap items-end justify-between gap-4 animate-fade-up">
           <div>
             <h1 className="text-3xl font-semibold">Security &amp; status</h1>

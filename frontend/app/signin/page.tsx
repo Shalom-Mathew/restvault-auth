@@ -62,7 +62,7 @@ export default function SignIn() {
         }
       />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-5 py-12 grid lg:grid-cols-[minmax(0,420px)_1fr] gap-10 items-start">
+      <main id="main" className="flex-1 w-full max-w-6xl mx-auto px-5 py-12 grid lg:grid-cols-[minmax(0,420px)_1fr] gap-10 items-start">
         <form
           className="rounded-2xl border border-slate-800 bg-slate-900/70 backdrop-blur p-8 shadow-2xl shadow-emerald-950/30 animate-fade-up"
           onSubmit={(e) => {

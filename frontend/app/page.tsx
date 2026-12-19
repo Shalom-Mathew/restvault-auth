@@ -51,14 +51,15 @@ export default function Home() {
         }
       />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <section className="max-w-6xl mx-auto px-5 pt-20 pb-14 text-center animate-fade-up">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-300">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Auth service for RestVault, a cemetery-records
             platform
           </span>
           <h1 className="mt-6 text-4xl md:text-6xl font-semibold tracking-tight">
-            Sign-in you can <span className="text-emerald-400">inspect</span>.
+            Sign-in you can{" "}
+            <span className="underline decoration-slate-600 decoration-2 underline-offset-8">inspect</span>.
           </h1>
           <p className="mt-5 max-w-2xl mx-auto text-lg text-slate-300">
             A full-stack login system: Next.js front end, Express API, Prisma with SQLite. Every form shows the real
