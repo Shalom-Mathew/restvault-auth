@@ -1,26 +1,140 @@
 @import "tailwindcss";
 
+/*
+  RestVault design tokens: a deep-navy neutral base and one emerald brand accent.
+  Semantic colours: success = emerald, warning = amber, danger = rose, info = sky.
+  Pages use Tailwind's slate/emerald/rose/amber/sky names; these are remapped below,
+  and the light theme swaps the values, so the same classes work in both themes.
+  Status is never colour alone: it always comes with an icon or word, and errors use
+  dashed outlines (.tone-bad).
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --n-50: #f5f7fb;
+  --n-100: #e8edf5;
+  --n-200: #d5dce8;
+  --n-300: #b4c0d4;
+  --n-400: #8a99b4;
+  --n-500: #61718e;
+  --n-600: #3e4d6a;
+  --n-700: #27354f;
+  --n-800: #17233a;
+  --n-900: #0e182b;
+  --n-950: #070e1c;
+  --a-200: #a7f3d0;
+  --a-300: #6ee7b7;
+  --a-400: #34d399;
+  --a-500: #10b981;
+  --a-950: #022c22;
+  --d-200: #fecdd3;
+  --d-300: #fda4af;
+  --d-400: #fb7185;
+  --d-500: #f43f5e;
+  --w-300: #fcd34d;
+  --w-400: #fbbf24;
+  --w-500: #f59e0b;
+  --i-300: #7dd3fc;
+  --glow: rgb(16 185 129 / 0.16);
+  --grid: rgb(148 163 184 / 0.06);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --n-50: #0a1328;
+  --n-100: #111c33;
+  --n-200: #1c2944;
+  --n-300: #2c3a55;
+  --n-400: #475670;
+  --n-500: #5e6d87;
+  --n-600: #9aa8bf;
+  --n-700: #c9d3e2;
+  --n-800: #dfe6f0;
+  --n-900: #f1f4f9;
+  --n-950: #ffffff;
+  --a-200: #065f46;
+  --a-300: #047857;
+  --a-400: #047857;
+  --a-500: #059669;
+  --a-950: #a7f3d0;
+  --d-200: #9f1239;
+  --d-300: #be123c;
+  --d-400: #e11d48;
+  --d-500: #e11d48;
+  --w-300: #b45309;
+  --w-400: #d97706;
+  --w-500: #d97706;
+  --i-300: #0369a1;
+  --glow: rgb(5 150 105 / 0.12);
+  --grid: rgb(15 23 42 / 0.05);
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --color-slate-50: var(--n-50);
+  --color-slate-100: var(--n-100);
+  --color-slate-200: var(--n-200);
+  --color-slate-300: var(--n-300);
+  --color-slate-400: var(--n-400);
+  --color-slate-500: var(--n-500);
+  --color-slate-600: var(--n-600);
+  --color-slate-700: var(--n-700);
+  --color-slate-800: var(--n-800);
+  --color-slate-900: var(--n-900);
+  --color-slate-950: var(--n-950);
+  --color-emerald-200: var(--a-200);
+  --color-emerald-300: var(--a-300);
+  --color-emerald-400: var(--a-400);
+  --color-emerald-500: var(--a-500);
+  --color-emerald-950: var(--a-950);
+  --color-rose-200: var(--d-200);
+  --color-rose-300: var(--d-300);
+  --color-rose-400: var(--d-400);
+  --color-rose-500: var(--d-500);
+  --color-amber-300: var(--w-300);
+  --color-amber-400: var(--w-400);
+  --color-amber-500: var(--w-500);
+  --color-sky-300: var(--i-300);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--n-950);
+  color: var(--n-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Soft grid behind every page */
+.bg-grid {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, var(--glow), transparent 70%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Errors and failures are drawn with dashed outlines, so they read without relying on colour */
+.tone-bad {
+  border-style: dashed !important;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
 }
