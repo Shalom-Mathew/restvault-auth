@@ -2,7 +2,7 @@
 
 A full-stack authentication service: an **Express + Prisma** API with bcrypt-hashed passwords and JWT sessions, a **Next.js 15** web app, and **Selenium** end-to-end tests. One command starts the whole thing on a throwaway setup and shows, live in the browser, that the security checks pass.
 
-**Live app:** RENDER_URL · **Recorded replay (no server):** PAGES_URL
+**Live app:** RENDER_URL · **Recorded replay (no server):** https://restvault-auth-demo.pages.dev
 
 ![Security & status page](docs/screenshots/restvault-status-dark.jpg)
 
