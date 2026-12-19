@@ -1,0 +1,10 @@
+{
+  "name": "restvault-auth-showcase",
+  "private": true,
+  "description": "One-command showcase: API + web app on a scratch DB with throwaway secrets, plus live test results",
+  "scripts": {
+    "showcase": "node showcase.mjs",
+    "showcase:check": "node showcase.mjs --check",
+    "showcase:headed": "node showcase.mjs --headed"
+  }
+}
