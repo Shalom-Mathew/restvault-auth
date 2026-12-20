@@ -59,7 +59,7 @@ export default function Home() {
           </span>
           <h1 className="mt-6 text-4xl md:text-6xl font-semibold tracking-tight">
             Sign-in you can{" "}
-            <span className="underline decoration-slate-600 decoration-2 underline-offset-8">inspect</span>.
+            <span className="text-emerald-400 underline decoration-emerald-500/40 decoration-2 underline-offset-8">inspect</span>.
           </h1>
           <p className="mt-5 max-w-2xl mx-auto text-lg text-slate-300">
             A full-stack login system: Next.js front end, Express API, Prisma with SQLite. Every form shows the real
